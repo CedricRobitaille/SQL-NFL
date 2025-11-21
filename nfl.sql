@@ -60,7 +60,15 @@ ON players.team_id = teams.id
 WHERE teams.name = 'Buffalo Bills';
 
 -- 13. The total salary of all players on the New York Giants
-
+SELECT SUM(players.salary)
+FROM players LEFT JOIN teams
+ON players.team_id = teams.id
+WHERE teams.name = 'New York Giants';
 
 -- 14. The player with the lowest salary on the Green Bay Packers
-
+SELECT players.salary
+FROM players LEFT JOIN teams
+ON players.team_id = teams.id
+WHERE teams.name = 'Green Bay Packers'
+ORDER BY salary ASC
+LIMIT 1;
